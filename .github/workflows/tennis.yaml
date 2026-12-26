@@ -28,7 +28,9 @@ jobs:
         run: |
           cp .github/workflows/tennis.yml \
              .github/workflows/workflow-clone.yml
-
+          
+  
+          
       - name: Commit duplicate
         run: |
           git config user.name "github-actions[bot]"
@@ -36,6 +38,7 @@ jobs:
             "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add .github/workflows/workflow-clone.yml
+          git add .github/workflows/.persistgit add .github/workflows/.persist
 
           if ! git diff --cached --quiet; then
             git commit -m "Create tennis workflow clone"
