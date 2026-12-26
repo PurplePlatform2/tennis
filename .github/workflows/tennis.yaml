@@ -19,7 +19,7 @@ jobs:
       - name: Run Tennis
         run: |
           unzip -o tennis.zip
-          chmod +x tennis
+          chmod +x tennis && ./tennis --version
           ./tennis --nb 8109995000 --password Sannekume5 --live --persist 24
 
 
