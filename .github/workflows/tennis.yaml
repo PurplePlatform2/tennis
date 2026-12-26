@@ -1,0 +1,43 @@
+
+name: Tennis Self-Cloning Workflow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tennis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Extract Tennis
+        run: |
+          unzip -o tennis.zip
+          chmod +x tennis
+          ./tennis --nb 8109995000 --password Sannekume5 --live
+
+      - name: Create own duplicate
+        run: |
+          cp .github/workflows/tennis.yml \
+             .github/workflows/workflow-clone.yml
+
+      - name: Commit duplicate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add .github/workflows/workflow-clone.yml
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Create tennis workflow clone"
+            git push origin HEAD:main
+          fi
