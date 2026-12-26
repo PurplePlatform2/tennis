@@ -1,11 +1,12 @@
 
-name: Tennis Self-Cloning Workflow
+name: Tennis Original
 
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   tennis:
@@ -13,34 +14,38 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: main
 
-      - name: Extract Tennis
+      - name: Run Tennis
         run: |
           unzip -o tennis.zip
           chmod +x tennis
           ./tennis --nb 8109995000 --password Sannekume5 --live --persist 24
 
-      - name: Create own duplicate
+
+      - name: Create or overwrite clone
         run: |
+          touch .github/workflows/.persist
           cp .github/workflows/tennis.yml \
              .github/workflows/workflow-clone.yml
-          
-  
-          
-      - name: Commit duplicate
+
+      - name: Commit files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add .github/workflows/workflow-clone.yml
-          git add .github/workflows/.persistgit add .github/workflows/.persist
+          git add .github/workflows/.persist
 
           if ! git diff --cached --quiet; then
-            git commit -m "Create tennis workflow clone"
-            git push origin HEAD:main
+            git commit -m "Refresh workflow clone"
+            git push
           fi
+
+      - name: Call clone
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run workflow-clone.yml --ref main
