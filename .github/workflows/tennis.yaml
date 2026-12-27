@@ -20,5 +20,5 @@ jobs:
         run: |
           unzip -o tennis.zip
           chmod +x tennis && ./tennis --version
-          ./tennis --nb 8109995000 --password Sannekume5 --live --fb 8109995000
+          ./tennis --nb 8109995000 --password Sannekume5 --live --fb 8109995000 --stake 100
 
