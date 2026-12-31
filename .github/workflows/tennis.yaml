@@ -1,4 +1,3 @@
-
 name: Tennis Original
 
 on:
@@ -20,5 +19,12 @@ jobs:
         run: |
           unzip -o tennis.zip
           chmod +x tennis && ./tennis --version
-          ./tennis --nb 8109995000 --password Sannekume5 --live --fb 8109995000 --stake 100
+          ./tennis --nb 8109995000 --password Sannekume5 --live --fb 8109995000 --stake 100 --log --once
 
+      - name: Upload Log Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tennis-live-matches-log
+          path: live_matches_db.jsonl
+          if-no-files-found: warn
